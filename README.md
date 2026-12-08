@@ -14,7 +14,7 @@ Having *any* client be able to connect to it is a very sweet addition on top, if
 
 ## Usage
 
-This library requires an installation of python **3.8** or higher.  
+This library requires an installation of python **3.10** or higher.  
 You can install the library with pip:
 
 ```shell

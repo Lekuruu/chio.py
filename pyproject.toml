@@ -10,7 +10,7 @@ authors = [
 ]
 description = "A python library for serializing and deserializing bancho packets."
 readme = "README.md"
-requires-python = ">=3.8"
+requires-python = ">=3.10"
 keywords = ["osu", "osugame", "python", "bancho"]
 license = "MIT"
 
