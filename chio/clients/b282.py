@@ -232,13 +232,13 @@ class b282(BanchoIO):
 
     @classmethod
     def write_user_quit(cls, quit: UserQuit) -> Iterable[Tuple[PacketType, bytes]]:
-        if quit.info.presence.is_irc and quit.state != QuitState.IrcRemaining:
-            stream = MemoryStream()
-            write_string(stream, quit.info.name)
-            return [(PacketType.BanchoIrcQuit, stream.data)]
+        if quit.info.presence.is_irc:
+            if quit.state != QuitState.IrcRemaining:
+                yield from cls.write_irc_quit(quit.info.name)
+            return
 
         if quit.state == QuitState.OsuRemaining:
-            return []
+            return
 
         packet, data = next(cls.write_user_stats(quit.info))
         packet = PacketType.BanchoUserQuit
