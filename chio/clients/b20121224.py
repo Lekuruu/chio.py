@@ -14,6 +14,10 @@ class b20121224(b20121221):
     version = 20121224
 
     @classmethod
+    def write_irc_quit(cls, name: str) -> Iterable[Tuple[PacketType, bytes]]:
+        return []
+
+    @classmethod
     def write_user_quit(cls, quit: UserQuit) -> Iterable[Tuple[PacketType, bytes]]:
         stream = MemoryStream()
         write_s32(stream, quit.info.id)

@@ -97,10 +97,20 @@ class b1788(b1600):
     @classmethod
     def write_irc_join(cls, name: str) -> Iterable[Tuple[PacketType, bytes]]:
         return []
-    
+
     @classmethod
-    def write_irc_quit(cls, name: str) -> Iterable[Tuple[PacketType, bytes]]:
-        return []
+    def write_user_quit(cls, quit: UserQuit) -> Iterable[Tuple[PacketType, bytes]]:
+        if quit.info.presence.is_irc:
+            if quit.state != QuitState.IrcRemaining:
+                yield from cls.write_irc_quit(quit.info.name)
+            return
+
+        if quit.state == QuitState.OsuRemaining:
+            return
+
+        stream = MemoryStream()
+        write_s32(stream, quit.info.id)
+        yield PacketType.BanchoUserQuit, stream.data
     
     @classmethod
     def read_exit(cls, stream: MemoryStream) -> bool:
