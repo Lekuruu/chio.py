@@ -23,5 +23,4 @@ class b20121203(b20121028):
         write_f32(stream, info.presence.longitude)
         write_f32(stream, info.presence.latitude)
         write_s32(stream, info.stats.rank)
-        write_u8(stream, info.status.mode)
         yield PacketType.BanchoUserPresence, stream.data
