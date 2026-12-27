@@ -144,7 +144,7 @@ Here is a list of them for each packet:
 |      BanchoSpectatorLeft       |           `int` (UserId)            |
 |      BanchoSpectateFrames      |      `chio.ReplayFrameBundle`       |
 |       OsuStartSpectating       |           `int` (UserId)            |
-|       OsuStopSpectating        |           `int` (UserId)            |
+|       OsuStopSpectating        |                 N/A                 |
 |       OsuSpectateFrames        |      `chio.ReplayFrameBundle`       |
 |      BanchoVersionUpdate       |                 N/A                 |
 |         OsuErrorReport         |          `str` (Exception)          |
@@ -159,7 +159,7 @@ Here is a list of them for each packet:
 |          OsuLobbyPart          |                 N/A                 |
 |          OsuLobbyJoin          |                 N/A                 |
 |         OsuMatchCreate         |            `chio.Match`             |
-|          OsuMatchJoin          |           `int` (MatchId)           |
+|          OsuMatchJoin          |          `chio.MatchJoin`           |
 |          OsuMatchPart          |                 N/A                 |
 |        BanchoLobbyJoin         |           `int` (UserId)            |
 |        BanchoLobbyPart         |           `int` (UserId)            |
@@ -213,18 +213,19 @@ Here is a list of them for each packet:
 |         BanchoRestart          |  `int` (Retry After Milliseconds)   |
 |           OsuInvite            |           `int` (UserId)            |
 |          BanchoInvite          |           `chio.Message`            |
+|   BanchoChannelInfoComplete    |                 N/A                 |
 |     OsuMatchChangePassword     |            `chio.Match`             |
 |   BanchoMatchChangePassword    |        `str` (New Password)         |
 |       BanchoSilenceInfo        |    `int` (Locked Until Seconds)     |
 |     OsuTournamentMatchInfo     |           `int` (MatchId)           |
 |       BanchoUserSilenced       |           `int` (UserId)            |
-|    BanchoUserPresenceSingle    |           `int` (UserId)            |
-|    BanchoUserPresenceBundle    |        `list[int]` (UserIDs)        |
+|    BanchoUserPresenceSingle    |           `chio.UserInfo`           |
+|    BanchoUserPresenceBundle    |        `list[chio.UserInfo]`        |
 |       OsuPresenceRequest       |        `list[int]` (UserIDs)        |
 |     OsuPresenceRequestAll      |                 N/A                 |
 |     OsuChangeFriendOnlyDms     |      `bool` (Enabled/Disabled)      |
-|      BanchoUserDmsBlocked      |           `chio.Message`            |
-|     BanchoTargetIsSilenced     |           `chio.Message`            |
+|      BanchoUserDmsBlocked      |          `str` (Username)           |
+|     BanchoTargetIsSilenced     |          `str` (Username)           |
 |   BanchoVersionUpdateForced    |                 N/A                 |
 |       BanchoSwitchServer       |       `int` (After Idle Time)       |
 |    BanchoAccountRestricted     |                 N/A                 |
