@@ -19,7 +19,7 @@ class b20121203(b20121028):
         write_string(stream, info.name)
         write_u8(stream, info.presence.timezone+24)
         write_u8(stream, info.presence.country_index)
-        write_u8(stream, info.presence.permissions | info.status.mode << 5)
+        write_u8(stream, (info.presence.permissions & 0x1F) | ((info.status.mode & 0x07) << 5))
         write_f32(stream, info.presence.longitude)
         write_f32(stream, info.presence.latitude)
         write_s32(stream, info.stats.rank)
