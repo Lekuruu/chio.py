@@ -32,9 +32,7 @@ class b340(b338):
         return packet.value
 
     @classmethod
-    def read_match_change_beatmap(cls, stream: MemoryStream) -> ...:
-        ...
-
-    @classmethod
     def read_match_has_beatmap(cls, stream: MemoryStream) -> None:
         pass
+
+    read_match_change_beatmap = None # type: ignore
