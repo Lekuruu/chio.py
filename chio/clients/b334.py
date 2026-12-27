@@ -115,6 +115,9 @@ class b334(b323):
             packet_id = cls.convert_output_packet(packet)
             compression_enabled = len(packet_data) > 150
 
+            if cls.disable_compression:
+                compression_enabled = False
+
             if compression_enabled:
                 packet_data = compress(packet_data)
 
