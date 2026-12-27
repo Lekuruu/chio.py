@@ -118,7 +118,7 @@ class b20130418(b20130303):
         extra = -1
 
         if cls.protocol_version >= 18:
-            extra = read_u32(stream)
+            extra = read_s32(stream)
 
         frames = [
             cls.read_replay_frame(stream)
