@@ -163,7 +163,7 @@ def read_uleb128(stream: Stream) -> int:
     num = shift = 0
 
     while True:
-        byte = read_s8(stream)
+        byte = read_u8(stream)
         num |= (byte & 0x7F) << shift
         if (byte & 0x80) == 0:
             break
@@ -173,7 +173,7 @@ def read_uleb128(stream: Stream) -> int:
     return num
 
 def read_string(stream: Stream) -> str:
-    empty = read_s8(stream) == 0x00
+    empty = read_u8(stream) == 0x00
 
     if empty:
         return ""
@@ -244,13 +244,13 @@ def write_uleb128(stream: Stream, value: int) -> None:
 
 def write_string(stream: Stream, value: str) -> None:
     if not value:
-        write_s8(stream, 0x00)
+        write_u8(stream, 0x00)
         return
 
     string = value.encode()
     length = len(string)
 
-    write_s8(stream, 0x0b)
+    write_u8(stream, 0x0b)
     write_uleb128(stream, length)
     stream.write(string)
 
