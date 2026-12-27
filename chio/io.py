@@ -124,7 +124,7 @@ def clamp(value: int, min_value: int, max_value: int) -> int:
     return clamped
 
 def read_s8(stream: Stream) -> int:
-    return stream.read(1)[0]
+    return unpack("<b", stream.read(1))[0]
 
 def read_u8(stream: Stream) -> int:
     return stream.read(1)[0]
